@@ -25,6 +25,22 @@ class ThemeProvider extends ChangeNotifier {
     Color(0xFF2DD4BF), // Turquesa / Cian Tron
     Color(0xFFFB923C), // Naranja neón
     Color(0xFFF472B6), // Rosa cyber
+    Color(0xFF22C55E), // Verde
+    Color(0xFFA3E635), // Lima
+    Color(0xFF10B981), // Esmeralda
+    Color(0xFF14B8A6), // Verde azulado
+    Color(0xFF06B6D4), // Cian
+    Color(0xFF0EA5E9), // Azul claro
+    Color(0xFF2563EB), // Azul intenso
+    Color(0xFF4F46E5), // Índigo
+    Color(0xFF7C3AED), // Violeta
+    Color(0xFF9333EA), // Púrpura
+    Color(0xFFD946EF), // Fucsia
+    Color(0xFFDB2777), // Rosa intenso
+    Color(0xFFE11D48), // Frambuesa
+    Color(0xFFDC2626), // Rojo
+    Color(0xFFEA580C), // Naranja
+    Color(0xFFD97706), // Ámbar
   ];
 
   ThemeProvider() {
@@ -46,7 +62,11 @@ class ThemeProvider extends ChangeNotifier {
     if (colorValue != null) _seedColor = Color(colorValue);
 
     if (styleIndex != null && styleIndex >= 0 && styleIndex < AppVisualStyle.values.length) {
-      _visualStyle = AppVisualStyle.values[styleIndex];
+      final savedStyle = AppVisualStyle.values[styleIndex];
+      _visualStyle = savedStyle == AppVisualStyle.monochrome ? savedStyle : AppVisualStyle.staticColor;
+      if (_visualStyle != savedStyle) {
+        await prefs.setInt('visual_style', _visualStyle.index);
+      }
     }
 
     accentController.setStyle(_visualStyle);
@@ -102,6 +122,9 @@ class ThemeProvider extends ChangeNotifier {
     return _seedColor;
   }
 
+  Color get _onPrimaryColor =>
+      effectivePrimaryColor.computeLuminance() > 0.179 ? Colors.black : Colors.white;
+
   // Fondo transparente + estilo de iconos EXPLÍCITO. Ojo: Colors.transparent
   // por sí solo hace que Flutter calcule mal el brillo del AppBar (lo lee
   // como "negro" porque ignora el canal alfa) y siempre ponga iconos
@@ -135,7 +158,9 @@ class ThemeProvider extends ChangeNotifier {
         scaffoldBackgroundColor: const Color(0xFF000000),
         colorScheme: ColorScheme.dark(
           primary: effectivePrimaryColor,
+          onPrimary: _onPrimaryColor,
           secondary: effectivePrimaryColor,
+          onSecondary: _onPrimaryColor,
           surface: const Color(0xFF0C0C0C),
         ),
         appBarTheme: const AppBarTheme(
@@ -152,7 +177,9 @@ class ThemeProvider extends ChangeNotifier {
         scaffoldBackgroundColor: const Color(0xFFF7F9F7),
         colorScheme: ColorScheme.light(
           primary: effectivePrimaryColor,
+          onPrimary: _onPrimaryColor,
           secondary: effectivePrimaryColor,
+          onSecondary: _onPrimaryColor,
           surface: Colors.white,
         ),
         appBarTheme: const AppBarTheme(

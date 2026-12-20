@@ -220,9 +220,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        title: const Text('Perfil', style: TextStyle(fontWeight: FontWeight.w600, letterSpacing: 1.2)),
-        leading: IconButton(icon: const Icon(Icons.info_outline), onPressed: _showInfo),
+        title: const Text(
+          'Perfil',
+          style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.5),
+        ),
         actions: [
+          IconButton(icon: const Icon(Icons.info_outline), tooltip: 'Información', onPressed: _showInfo),
           IconButton(icon: const Icon(Icons.settings_outlined), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen()))),
         ],
       ),

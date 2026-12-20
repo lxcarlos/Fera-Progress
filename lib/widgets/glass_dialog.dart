@@ -42,11 +42,24 @@ class GlassDialog extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (title != null)
-                  DefaultTextStyle(
-                    style: TextStyle(color: theme.colorScheme.onSurface, fontSize: 18, fontWeight: FontWeight.w700),
-                    child: title!,
-                  ),
+                Row(
+                  children: [
+                    if (title != null)
+                      Expanded(
+                        child: DefaultTextStyle(
+                          style: TextStyle(color: theme.colorScheme.onSurface, fontSize: 18, fontWeight: FontWeight.w700),
+                          child: title!,
+                        ),
+                      )
+                    else
+                      const Spacer(),
+                    IconButton(
+                      icon: const Icon(Icons.close, size: 20),
+                      tooltip: 'Cerrar',
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ],
+                ),
                 if (title != null) const SizedBox(height: 16),
                 Flexible(child: SingleChildScrollView(child: content)),
                 const SizedBox(height: 8),

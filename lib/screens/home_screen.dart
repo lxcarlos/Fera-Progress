@@ -791,9 +791,9 @@ class _HomeScreenState extends State<HomeScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Flexible(
-                  child: const Text('Desarrollo personal',
+                  child: const Text('Hábitos',
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontWeight: FontWeight.w600, letterSpacing: 1.1, fontSize: 17)),
+                      style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -0.5, fontSize: 26)),
                 ),
                 const SizedBox(width: 10),
                 // Bolita de % de hábitos cumplidos hoy: antes vivía en la

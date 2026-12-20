@@ -11,7 +11,7 @@ import '../theme/theme_provider.dart';
 import '../utils/app_events.dart';
 import '../utils/date_utils.dart';
 import '../widgets/charts/trend_spline_chart.dart';
-import '../widgets/stories/weekly_stories_viewer.dart';
+import 'habit_consistency_screen.dart';
 
 class StatsDashboardScreen extends StatefulWidget {
   const StatsDashboardScreen({super.key});
@@ -64,20 +64,6 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
     _loadStats();
   }
 
-  void _openStories(BuildContext context) {
-    AppHaptics.lightImpact();
-    Navigator.push(
-      context,
-      PageRouteBuilder(
-        opaque: false,
-        pageBuilder: (context, _, _) => const WeeklyStoriesViewer(),
-        transitionsBuilder: (context, animation, _, child) {
-          return FadeTransition(opacity: animation, child: child);
-        },
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -96,9 +82,16 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
           );
 
     return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Estadísticas',
+          style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, letterSpacing: -0.5),
+        ),
+      ),
       body: Container(
         decoration: BoxDecoration(gradient: bgGradient),
         child: SafeArea(
+          top: false,
           bottom: false,
           child: DynamicAccentBuilder(
             controller: context.read<ThemeProvider>().accentController,
@@ -109,88 +102,6 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
                 child: CustomScrollView(
                   physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
                   slivers: [
-                    // Encabezado Superior
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text(
-                                        'Estadísticas',
-                                        style: TextStyle(
-                                          fontSize: 26,
-                                          fontWeight: FontWeight.w800,
-                                          letterSpacing: -0.5,
-                                          color: theme.colorScheme.onSurface,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
-                                        decoration: BoxDecoration(
-                                          color: accent.withValues(alpha: isDark ? 0.18 : 0.12),
-                                          borderRadius: BorderRadius.circular(12),
-                                          border: Border.all(
-                                            color: accent.withValues(alpha: 0.35),
-                                            width: 1,
-                                          ),
-                                        ),
-                                        child: Text(
-                                          'INSIGHTS',
-                                          style: TextStyle(
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w800,
-                                            letterSpacing: 0.8,
-                                            color: accent,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    'Analíticas globales y consistencia de hábitos',
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      color: theme.colorScheme.onSurface.withValues(alpha: 0.55),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            // Botón de acceso a Stories Semanales
-                            InkWell(
-                              onTap: () => _openStories(context),
-                              borderRadius: BorderRadius.circular(14),
-                              child: Container(
-                                padding: const EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                  color: accent.withValues(alpha: isDark ? 0.15 : 0.10),
-                                  borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(
-                                    color: accent.withValues(alpha: 0.35),
-                                    width: 1.2,
-                                  ),
-                                ),
-                                child: Icon(
-                                  Icons.auto_awesome_rounded,
-                                  size: 20,
-                                  color: accent,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-
                     // Selector Multitemporal en Pills
                     SliverToBoxAdapter(
                       child: Padding(
@@ -275,9 +186,17 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
                       SliverPadding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         sliver: SliverToBoxAdapter(
-                          child: _buildGlassCard(
-                            context: context,
-                            child: _buildYearHeatmapSection(context, accent, isDark),
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const HabitConsistencyScreen(),
+                              ),
+                            ),
+                            child: _buildGlassCard(
+                              context: context,
+                              child: _buildYearHeatmapSection(context, accent, isDark),
+                            ),
                           ),
                         ),
                       ),
@@ -769,7 +688,7 @@ class _StatsDashboardScreenState extends State<StatsDashboardScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          'Heatmap del año · la semana actual está resaltada',
+          'Toca para ver la constancia por hábito y categoría',
           style: TextStyle(fontSize: 12, color: theme.colorScheme.onSurface.withValues(alpha: 0.5)),
         ),
         const SizedBox(height: 14),

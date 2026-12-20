@@ -95,10 +95,10 @@ class _MainNavState extends State<MainNav> {
                   children: List.generate(_tabs.length, (i) {
                     final active = i == _index;
                     final icons = const [
-                      (Icons.checklist_rounded, Icons.checklist_outlined, 'Hábitos'),
-                      (Icons.calendar_month_rounded, Icons.calendar_month_outlined, 'Calendario'),
-                      (Icons.insights_rounded, Icons.insights_outlined, 'Stats'),
-                      (Icons.person_rounded, Icons.person_outline_rounded, 'Perfil'),
+                      (Icons.checklist_rounded, Icons.checklist_outlined),
+                      (Icons.calendar_month_rounded, Icons.calendar_month_outlined),
+                      (Icons.insights_rounded, Icons.insights_outlined),
+                      (Icons.person_rounded, Icons.person_outline_rounded),
                     ];
                     final item = icons[i];
 
@@ -155,25 +155,6 @@ class _MainNavState extends State<MainNav> {
                                       color: active ? accent : theme.colorScheme.onSurface.withOpacity(0.48),
                                     ),
                                   ),
-                                  if (active) ...[
-                                    const SizedBox(width: 6),
-                                    Flexible(
-                                      child: AnimatedDefaultTextStyle(
-                                        duration: const Duration(milliseconds: 240),
-                                        style: TextStyle(
-                                          color: accent,
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 12,
-                                          letterSpacing: 0.1,
-                                        ),
-                                        child: Text(
-                                          item.$3,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
                                 ],
                               ),
                             ),

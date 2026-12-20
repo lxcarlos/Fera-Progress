@@ -346,6 +346,26 @@ class DBHelper {
     return await db.query('habit_records', where: 'habitId = ?', whereArgs: [habitId], orderBy: 'date DESC');
   }
 
+  Future<Map<int, Set<String>>> getCompletedDatesByHabit(DateTime start, DateTime end) async {
+    final db = await database;
+    final startStr = DateTime(start.year, start.month, start.day).toIso8601String().split('T')[0];
+    final endStr = DateTime(end.year, end.month, end.day).toIso8601String().split('T')[0];
+    final records = await db.query(
+      'habit_records',
+      columns: ['habitId', 'date'],
+      where: 'completed = 1 AND date >= ? AND date <= ?',
+      whereArgs: [startStr, endStr],
+    );
+
+    final datesByHabit = <int, Set<String>>{};
+    for (final record in records) {
+      final habitId = record['habitId'] as int;
+      final date = record['date'] as String;
+      datesByHabit.putIfAbsent(habitId, () => <String>{}).add(date);
+    }
+    return datesByHabit;
+  }
+
   
   Future<Set<String>> getCompletedDates() async {
     final db = await database;
